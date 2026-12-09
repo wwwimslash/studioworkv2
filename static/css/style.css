@@ -1087,6 +1087,20 @@ a:active, a:hover, a {
     -webkit-transform: translateY(-10vh);
 }
 
+/* Fade Page 5 overlays away after inactivity so the portfolio artwork can be viewed unobstructed. */
+#page5 .showcase-pagination-wrap,
+#page5 .swiper-thumbnails {
+    transition: opacity 0.4s ease, visibility 0s linear 0s;
+}
+
+#page5.page5-idle .showcase-pagination-wrap,
+#page5.page5-idle .swiper-thumbnails {
+    opacity: 0 !important;
+    visibility: hidden;
+    pointer-events: none !important;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
 #showcase-holder .showcase-pagination {
     width: 100%;
     height: 100%;
@@ -1539,9 +1553,9 @@ div[data-title="THE QUEEN"] {
 }
 
 #page6 .contact-form-center {
-    flex: 0 0 50%;
-    width: 50%;
-    max-width: 475px;
+    flex: 0 0 58%;
+    width: 58%;
+    max-width: 550px;
     margin: 0 auto;
     position: static;
 }
@@ -1618,9 +1632,9 @@ div[data-title="THE QUEEN"] {
 
 #page6 .contact-form-textfield input,
 #page6 .contact-form-textfield textarea {
-    background-color: #303030 !important;
-    border-radius: 6px;
-    border-color: #b8b8b8;
+    background-color: rgba(48, 48, 48, 0.78) !important;
+    border: 0 !important;
+    border-radius: 0;
     font-weight: 700;
 }
 
@@ -1633,7 +1647,16 @@ div[data-title="THE QUEEN"] {
 
 #page6 .contact-form-textfield input:focus,
 #page6 .contact-form-textfield textarea:focus {
-    border-color: #ffffff;
+    background-color: #ffffff !important;
+    border: 0 !important;
+    color: #333333 !important;
+}
+
+#page6 .contact-form-textfield input:focus::placeholder,
+#page6 .contact-form-textfield textarea:focus::placeholder,
+#page6 .contact-form-textfield input:focus::-webkit-input-placeholder,
+#page6 .contact-form-textfield textarea:focus::-webkit-input-placeholder {
+    color: #666666 !important;
 }
 
 .company-contact-form .form-control, .company-contact-form .form-control:focus {
