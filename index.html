@@ -583,7 +583,7 @@
                     <div id="showcase-slider" class="swiper-container">
                         <div class="swiper-wrapper">
                             <!-- First Slide -->
-                            <div class="swiper-slide" data-title="FOREST HOUSE" data-subtitle="Photography" data-number="01">
+                            <div class="swiper-slide" data-title="AI Tattoo Simulation" data-subtitle="Photography &amp; Post-Production" data-number="01">
                                 <div class="img-mask">
                                     <div class="section-image" data-src="creative-piling/images/01hero.jpg"></div>
                                 </div>
@@ -592,7 +592,7 @@
                             <!-- /First Slide -->
 
                             <!-- Second Slide -->
-                            <div class="swiper-slide" data-title="ATHLETE CLASS" data-subtitle="Photography" data-number="02">
+                            <div class="swiper-slide" data-title="Lightbox Advertising" data-subtitle="End-to-End Creative" data-number="02">
                                 <div class="img-mask">
                                     <div class="section-image" data-src="creative-piling/images/02hero.jpg"></div>
                                 </div>
@@ -601,7 +601,7 @@
                             <!-- /Second Slide -->
 
                             <!-- Third Slide -->
-                            <div class="swiper-slide bg-video" data-title="GOTI SAAB" data-subtitle="Video" data-number="03">
+                            <div class="swiper-slide bg-video" data-title="Transit Advertising" data-subtitle="End-to-End Creative" data-number="03">
                                 <div class="img-mask">
                                     <div class="section-image" data-src="creative-piling/images/03hero.jpg">
                                     </div>
@@ -611,7 +611,7 @@
                             <!-- /Third Slide -->
 
                             <!-- Fourth Slide -->
-                            <div class="swiper-slide" data-title="LADY IN WHITE" data-subtitle="Design" data-number="04">
+                            <div class="swiper-slide" data-title="Portrait Photography" data-subtitle="Styling &amp; Design" data-number="04">
                                 <div class="img-mask">
                                     <div class="section-image" data-src="creative-piling/images/04hero.jpg"></div>
                                 </div>
@@ -620,7 +620,7 @@
                             <!-- /Fourth Slide -->
 
                             <!-- Fifth Slide -->
-                            <div class="swiper-slide" data-title="CREATIVE FUTURE" data-subtitle="Design" data-number="05">
+                            <div class="swiper-slide" data-title="Cover Design" data-subtitle="Styling &amp; Photography" data-number="05">
                                 <div class="img-mask">
                                     <div class="section-image" data-src="creative-piling/images/05hero.jpg"></div>
                                 </div>
@@ -629,7 +629,7 @@
                             <!-- /Fifth Slide -->
 
                             <!-- Sixth Slide -->
-                            <div class="swiper-slide" data-title="ANTIQUE CHOICE" data-subtitle="Photography" data-number="06">
+                            <div class="swiper-slide" data-title="Onsen Poster" data-subtitle="End-to-End Creative" data-number="06">
                                 <div class="img-mask">
                                     <div class="section-image" data-src="creative-piling/images/06hero.jpg"></div>
                                 </div>
@@ -638,7 +638,7 @@
                             <!-- /Sixth Slide -->
 
                             <!-- Seventh Slide -->
-                            <div class="swiper-slide" data-title="KALASHAKALA" data-subtitle="Design" data-number="07">
+                            <div class="swiper-slide" data-title="The Threshold" data-subtitle="WORK" data-number="07">
                                 <div class="img-mask">
                                     <div class="section-image" data-src="creative-piling/images/07hero.jpg"></div>
                                 </div>
@@ -647,7 +647,7 @@
                             <!-- /Seventh Slide -->
 
                             <!-- Eighth Slide -->
-                            <div class="swiper-slide" data-title="WILD LIFE" data-subtitle="Photography" data-number="08">
+                            <div class="swiper-slide" data-title="Beauty Campaign" data-subtitle="End-to-End Creative" data-number="08">
                                 <div class="img-mask">
                                     <div class="section-image" data-src="creative-piling/images/08hero.jpg"></div>
                                 </div>
@@ -656,7 +656,7 @@
                             <!-- /Eighth Slide -->
 
                             <!-- Ninth Slide -->
-                            <div class="swiper-slide" data-title="GLAMOUR QUEEN" data-subtitle="Architecture" data-number="09">
+                            <div class="swiper-slide" data-title="Beauty Campaign" data-subtitle="Photography" data-number="09">
                                 <div class="img-mask">
                                     <div class="section-image" data-src="creative-piling/images/09hero.jpg"></div>
                                 </div>
@@ -665,7 +665,7 @@
                             <!-- /Ninth Slide -->
 
                             <!-- Tenth Slide -->
-                            <div class="swiper-slide" data-title="DRAMA QUEEN" data-subtitle="Photography" data-number="10">
+                            <div class="swiper-slide" data-title="Stock Pro" data-subtitle="Application Development" data-number="10">
                                 <div class="img-mask">
                                     <div class="section-image" data-src="creative-piling/images/10hero.jpg"></div>
                                 </div>
@@ -1001,6 +1001,65 @@
             if (owl.options) owl.options.autoplay = false;
         });
     }
+})();
+</script>
+
+<script id="page5-idle-overlays">
+(function () {
+    var page = document.getElementById('page5');
+    if (!page) return;
+
+    var idleTimer = null;
+    var idleDelay = 5000;
+    var pageReady = document.readyState === 'complete';
+
+    function isPageActive() {
+        return page.classList.contains('active');
+    }
+
+    function clearIdleTimer() {
+        if (idleTimer) {
+            window.clearTimeout(idleTimer);
+            idleTimer = null;
+        }
+    }
+
+    function scheduleHide() {
+        clearIdleTimer();
+        if (!pageReady || !isPageActive()) return;
+        if (page.classList.contains('page5-idle')) page.classList.remove('page5-idle');
+        idleTimer = window.setTimeout(function () {
+            if (isPageActive()) page.classList.add('page5-idle');
+        }, idleDelay);
+    }
+
+    function handleActivity(event) {
+        if (!isPageActive()) return;
+        if (event && event.type === 'keydown' && /^(Shift|Control|Alt|Meta)$/.test(event.key)) return;
+        scheduleHide();
+    }
+
+    ['pointermove', 'pointerdown', 'click', 'keydown', 'touchstart', 'touchmove', 'wheel'].forEach(function (eventName) {
+        document.addEventListener(eventName, handleActivity, { passive: eventName === 'touchstart' || eventName === 'touchmove' || eventName === 'wheel' });
+    });
+
+    new MutationObserver(function () {
+        if (isPageActive()) {
+            if (!page.classList.contains('page5-idle')) scheduleHide();
+        } else {
+            clearIdleTimer();
+            if (page.classList.contains('page5-idle')) page.classList.remove('page5-idle');
+        }
+    }).observe(page, { attributes: true, attributeFilter: ['class'] });
+
+    if (!pageReady) {
+        window.addEventListener('load', function () {
+            pageReady = true;
+            if (isPageActive()) scheduleHide();
+        }, { once: true });
+    }
+
+    if (isPageActive()) scheduleHide();
 })();
 </script>
 
