@@ -479,38 +479,42 @@ $("#testimonial-quote").owlCarousel({
 
         // BEFORE/AFTER INITIALISATION
 
-        RevSliderBeforeAfter(jQuery, jQuery("#main-slider-four"), {
-            arrowStyles: {
-                leftIcon: "fa fa-caret-left",
-                rightIcon: "fa fa-caret-right",
-                topIcon: "fa fa-caret-up",
-                bottomIcon: "fa fa-caret-bottom",
-                size: "35",
-                color: "#ffffff",
-                bgColor: "transparent",
-                spacing: "10",
-                padding: "0",
-                borderRadius: "0"
-            },
-            parallax: {
-                type: "mouse+scroll",
-                origo: "slidercenter",
-                speed: 400,
-                speedbg: 0,
-                speedls: 0,
-                levels: [1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 47, 48, 49, 50, 51, 55]
-            },
-            dividerStyles: {
-                width: "1",
-                color: "rgba(255, 255, 255, 0.5)"
-            },
-            onClick: {
-                time: "500",
-                easing: "Power2.easeOut"
-            },
-            cursor: "move",
-            carousel: false
-        });
+        // Keep the before/after drag interaction on desktop. On phones the
+        // background is a single image, so show it without the split overlay.
+        if (!window.matchMedia || !window.matchMedia("(max-width: 767px)").matches) {
+            RevSliderBeforeAfter(jQuery, jQuery("#main-slider-four"), {
+                arrowStyles: {
+                    leftIcon: "fa fa-caret-left",
+                    rightIcon: "fa fa-caret-right",
+                    topIcon: "fa fa-caret-up",
+                    bottomIcon: "fa fa-caret-bottom",
+                    size: "35",
+                    color: "#ffffff",
+                    bgColor: "transparent",
+                    spacing: "10",
+                    padding: "0",
+                    borderRadius: "0"
+                },
+                parallax: {
+                    type: "mouse+scroll",
+                    origo: "slidercenter",
+                    speed: 400,
+                    speedbg: 0,
+                    speedls: 0,
+                    levels: [1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 47, 48, 49, 50, 51, 55]
+                },
+                dividerStyles: {
+                    width: "1",
+                    color: "rgba(255, 255, 255, 0.5)"
+                },
+                onClick: {
+                    time: "500",
+                    easing: "Power2.easeOut"
+                },
+                cursor: "move",
+                carousel: false
+            });
+        }
 
         // Match Page 6's button to the actual rendered size of Page 1's CTA.
         var page6Cta = document.querySelector("#page6 #submit_btn");
@@ -638,17 +642,17 @@ function Showcase() {
 
                     //TweenMax.set($(".swiper-slide"), {transform:"skew(10deg, 0deg)"});
                     var prevslidetitle = new TimelineLite();
-                    prevslidetitle.staggerTo($('.swiper-pagination-bullet-active').prev().find('.title span'), 0.5, {scale:0.9, x:-100, opacity:0, ease:Power2.easeInOut},  0.02)
+                    prevslidetitle.staggerTo($('.swiper-pagination-bullet-active').prev().find('.title-char'), 0.5, {scale:0.9, x:-100, opacity:0, ease:Power2.easeInOut},  0.02)
                     var prevslidecaption = new TimelineLite();
                     prevslidecaption.staggerTo($('.swiper-pagination-bullet-active').prev().find('.subtitle'), 0.5, {x:-20, opacity:0, delay:0.3, ease:Power2.easeIn},  0.02)
 
                     var activeslidetitle = new TimelineLite();
-                    activeslidetitle.staggerTo($('.swiper-pagination-bullet-active').find('.title span'), 0.5, {scale:1, x:0, opacity:1, scale:1, delay:0.3, ease:Power2.easeOut}, 0.02)
+                    activeslidetitle.staggerTo($('.swiper-pagination-bullet-active').find('.title-char'), 0.5, {scale:1, x:0, opacity:1, scale:1, delay:0.3, ease:Power2.easeOut}, 0.02)
                     var activeslidecaption = new TimelineLite();
                     activeslidecaption.staggerTo($('.swiper-pagination-bullet-active').find('.subtitle'), 0.5, {x:0, opacity:1, scale:1, delay:0.6, ease:Power2.easeOut}, 0.02)
 
                     var nextslidetitle = new TimelineLite();
-                    nextslidetitle.staggerTo($('.swiper-pagination-bullet-active').next().find('.title span'), 0.5, {scale:1.1, x:100, opacity:0, ease:Power2.easeInOut},  0.02)
+                    nextslidetitle.staggerTo($('.swiper-pagination-bullet-active').next().find('.title-char'), 0.5, {scale:1.1, x:100, opacity:0, ease:Power2.easeInOut},  0.02)
                     var nextslidecaption = new TimelineLite();
                     nextslidecaption.staggerTo($('.swiper-pagination-bullet-active').next().find('.subtitle'), 0.5, {x:20, opacity:0, delay:0.3, ease:Power2.easeIn},  0.02)
 
@@ -671,17 +675,17 @@ function Showcase() {
                     //TweenMax.set($(".swiper-slide"), {transform:"skew(-10deg, 0deg)"});
 
                     var prevslidetitle = new TimelineLite();
-                    prevslidetitle.staggerTo($('.swiper-pagination-bullet-active').prev().find('.title span'), 0.5, {scale:1.1, x:-100, opacity:0, ease:Power2.easeInOut},  -0.02)
+                    prevslidetitle.staggerTo($('.swiper-pagination-bullet-active').prev().find('.title-char'), 0.5, {scale:1.1, x:-100, opacity:0, ease:Power2.easeInOut},  -0.02)
                     var prevslidecaption = new TimelineLite();
                     prevslidecaption.staggerTo($('.swiper-pagination-bullet-active').prev().find('.subtitle'), 0.5, {x:-20, opacity:0, delay:0.3, ease:Power2.easeIn},  -0.02)
 
                     var activeslidetitle = new TimelineLite();
-                    activeslidetitle.staggerTo($('.swiper-pagination-bullet-active').find('.title span'), 0.5, {scale:1, x:0, opacity:1, scale:1, delay:0.5, ease:Power2.easeOut}, -0.02)
+                    activeslidetitle.staggerTo($('.swiper-pagination-bullet-active').find('.title-char'), 0.5, {scale:1, x:0, opacity:1, scale:1, delay:0.5, ease:Power2.easeOut}, -0.02)
                     var activeslidecaption = new TimelineLite();
                     activeslidecaption.staggerTo($('.swiper-pagination-bullet-active').find('.subtitle'), 0.5, {x:0, opacity:1, scale:1, delay:0.6, ease:Power2.easeOut}, -0.02)
 
                     var nextslidetitle = new TimelineLite();
-                    nextslidetitle.staggerTo($('.swiper-pagination-bullet-active').next().find('.title span'), 0.5, {scale:0.9, x:100, opacity:0, ease:Power2.easeInOut},  -0.02)
+                    nextslidetitle.staggerTo($('.swiper-pagination-bullet-active').next().find('.title-char'), 0.5, {scale:0.9, x:100, opacity:0, ease:Power2.easeInOut},  -0.02)
                     var nextslidecaption = new TimelineLite();
                     nextslidecaption.staggerTo($('.swiper-pagination-bullet-active').next().find('.subtitle'), 0.5, {x:20, opacity:0, delay:0.3, ease:Power2.easeIn},  -0.02)
 
@@ -727,12 +731,112 @@ function Showcase() {
             activeClass: 'is-active'
         });
 
+        // On phones, allow horizontal drags to pan wide portfolio images.
+        // Vertical gestures remain available to Swiper for changing projects.
+        (function enableMobilePortfolioImagePan() {
+            var mobileQuery = window.matchMedia('(max-width: 767.98px)');
+            var images = document.querySelectorAll('#page5 .section-image');
+
+            function getPanLimit(element) {
+                var probe = element._portfolioPanImage;
+                var rect = element.getBoundingClientRect();
+                if (!probe || !probe.complete || !probe.naturalWidth || !rect.width || !rect.height) return 0;
+                var coverScale = Math.max(rect.width / probe.naturalWidth, rect.height / probe.naturalHeight);
+                return Math.max(0, (probe.naturalWidth * coverScale - rect.width) / 2);
+            }
+
+            Array.prototype.forEach.call(images, function (element) {
+                var source = element.getAttribute('data-src');
+                if (!source) return;
+
+                var probe = new Image();
+                element._portfolioPanImage = probe;
+                probe.src = source;
+
+                var startX = 0;
+                var startY = 0;
+                var startPan = 0;
+                var gestureAxis = null;
+
+                element.addEventListener('touchstart', function (event) {
+                    if (!mobileQuery.matches || !event.touches.length) return;
+                    var touch = event.touches[0];
+                    startX = touch.clientX;
+                    startY = touch.clientY;
+                    startPan = parseFloat(element.getAttribute('data-pan-x')) || 0;
+                    gestureAxis = null;
+                }, { passive: true });
+
+                element.addEventListener('touchmove', function (event) {
+                    if (!mobileQuery.matches || !event.touches.length) return;
+                    var touch = event.touches[0];
+                    var deltaX = touch.clientX - startX;
+                    var deltaY = touch.clientY - startY;
+
+                    if (!gestureAxis && Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 8) {
+                        gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? 'horizontal' : 'vertical';
+                    }
+                    if (gestureAxis !== 'horizontal') return;
+
+                    var limit = getPanLimit(element);
+                    if (limit <= 1) return;
+                    event.preventDefault();
+                    var panX = Math.max(-limit, Math.min(limit, startPan + deltaX));
+                    element.setAttribute('data-pan-x', panX);
+                    element.style.backgroundPosition = 'calc(50% + ' + panX + 'px) center';
+                }, { passive: false });
+
+                element.addEventListener('touchend', function () { gestureAxis = null; }, { passive: true });
+                element.addEventListener('touchcancel', function () { gestureAxis = null; }, { passive: true });
+            });
+
+            window.addEventListener('resize', function () {
+                if (!mobileQuery.matches) {
+                    Array.prototype.forEach.call(images, function (element) {
+                        element.removeAttribute('data-pan-x');
+                        element.style.backgroundPosition = '';
+                    });
+                    return;
+                }
+                Array.prototype.forEach.call(images, function (element) {
+                    var panX = parseFloat(element.getAttribute('data-pan-x')) || 0;
+                    var limit = getPanLimit(element);
+                    panX = Math.max(-limit, Math.min(limit, panX));
+                    element.setAttribute('data-pan-x', panX);
+                    element.style.backgroundPosition = 'calc(50% + ' + panX + 'px) center';
+                });
+            });
+        })();
+
+        var useMobileTitleLayout = window.matchMedia('(max-width: 767px)').matches;
         $('.title').each(function(){
-            var words = $(this).text().slice(" ");
-            var total = words.length;
+            var titleText = $(this).text().trim();
+            var titleWords = titleText.split(/\s+/);
+            var titleLines = [titleText];
+
+            if (useMobileTitleLayout && titleText.length >= 18 && titleWords.length > 1) {
+                var splitAt = 1;
+                var middle = titleText.length / 2;
+                var closestDistance = Infinity;
+                for (var wordIndex = 1; wordIndex < titleWords.length; wordIndex++) {
+                    var firstLineLength = titleWords.slice(0, wordIndex).join(' ').length;
+                    var distance = Math.abs(firstLineLength - middle);
+                    if (distance < closestDistance) {
+                        closestDistance = distance;
+                        splitAt = wordIndex;
+                    }
+                }
+                titleLines = [titleWords.slice(0, splitAt).join(' '), titleWords.slice(splitAt).join(' ')];
+            }
+
             $(this).empty();
-            for (index = 0; index < total; index ++){
-                $(this).append($("<span /> ").text(words[index]));
+            for (var lineIndex = 0; lineIndex < titleLines.length; lineIndex++) {
+                var titleLine = useMobileTitleLayout ? $('<span class="title-line"></span>') : $(this);
+                var lineText = titleLines[lineIndex];
+                for (var charIndex = 0; charIndex < lineText.length; charIndex++) {
+                    titleLine.append($('<span class="title-char"></span>').text(lineText.charAt(charIndex)));
+                }
+                if (useMobileTitleLayout) $(this).append(titleLine);
             }
         });
 
