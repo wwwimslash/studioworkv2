@@ -381,6 +381,13 @@ a:active, a:hover, a {
     box-shadow: 0 10px 10px -10px rgba(0, 0, 0, 0.35);
 }
 
+/* Keep the header controls, but remove the dark strip behind them. */
+.header-appear .navbar-top-default {
+    background: transparent;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+}
+
 @-webkit-keyframes animationFade {
     from {
         opacity: 0;
@@ -1024,13 +1031,19 @@ a:active, a:hover, a {
     line-height: 90px;
 }
 
+.title-line {
+    display: block;
+    white-space: pre;
+    line-height: 1.08;
+}
+
 .swiper-pagination-bullet:first-child .title {
     opacity: 0;
     -webkit-transform: translateY(15vh) scale(1);
     transform: translateY(15vh) scale(1);
 }
 
-.title span {
+.title-char {
     display: block;
     float: left;
     margin: 0;
@@ -1044,7 +1057,7 @@ a:active, a:hover, a {
     transform: translateX(100px) scale(1.1);
 }
 
-.swiper-pagination-bullet:first-child .title span {
+.swiper-pagination-bullet:first-child .title-char {
     opacity: 1;
     -webkit-transform: translateX(0px) scale(1);
     transform: translateX(0px) scale(1);
@@ -2128,9 +2141,10 @@ footer.bg-black2 {
         margin-bottom: 5px;
         margin-left: 10px;
     }
-    #pp-nav {
-        display: none!important;
-    }
+}
+
+@media screen and (max-width: 1019.98px) {
+    #pp-nav,
     .slider-social {
         display: none!important;
     }
@@ -2176,6 +2190,21 @@ footer.bg-black2 {
 
 
 @media screen and (max-width: 767px) {
+    .title { line-height: 1.08; }
+    .title-line { line-height: 1.08; }
+    .title-char {
+        display: inline-block;
+        float: none;
+        min-width: 0;
+        line-height: 1.08;
+        height: auto;
+    }
+    #main-slider-four .tp-caption[data-fontsize*="44"] {
+        line-height: 1.1 !important;
+    }
+    #main-slider-four .tp-caption[data-fontsize*="16"] {
+        line-height: 24px !important;
+    }
     body {overflow: hidden!important;}
     html {scroll-behavior: smooth;}
     .bg-services, .bg-team, .bg-skills, .portfolio-sec, .bg-contact {height: auto; padding: 8rem 0; text-align: center;}
