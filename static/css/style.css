@@ -2190,6 +2190,18 @@ footer.bg-black2 {
 
 
 @media screen and (max-width: 767px) {
+    #page2.bg-services {
+        background-position: 20% center;
+    }
+    #page3.bg-team {
+        background-position: center center;
+    }
+    #page4.bg-skills {
+        background-position: center center;
+    }
+    #page6.bg-contact {
+        background-position: right center;
+    }
     .title { line-height: 1.08; }
     .title-line { line-height: 1.08; }
     .title-char {
