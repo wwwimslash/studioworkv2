@@ -23,7 +23,7 @@ $(window).on("load", function () {
         $('#pagepiling').pagepiling({
             direction: 'vertical',
             sectionsColor: ['#171717', '#171717', '#171717', '#171717', '#171717', '#171717'],
-            anchors: ['page1', 'page2', 'page3', 'page4', 'page5', 'page6'],
+            anchors: [],
             scrollingSpeed: 500,
             easing: 'linear',
             loopBottom: false,
@@ -49,6 +49,15 @@ $(window).on("load", function () {
                     }, 600);
                 }
             },
+        });
+
+        // Keep desktop page navigation working without adding #pageX to the URL.
+        $(document).on('click.cleanDesktopPageHash', 'a[href^="#page"]', function (event) {
+            var match = /^#page([1-6])$/.exec(this.getAttribute('href') || '');
+            if (!match) return;
+
+            event.preventDefault();
+            $.fn.pagepiling.moveTo(parseInt(match[1], 10));
         });
     }
 
