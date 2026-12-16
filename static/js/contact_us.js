@@ -22,21 +22,17 @@ $(".contact_btn").on('click', function () {
     //everything looks good! proceed...
     if (proceed === "true") {
 
-        var pathArray = window.location.pathname.split('/');
-        var secondLevelLocation = pathArray[3];
+        var formData = {};
+        str.forEach(function(field) {
+            formData[field.name] = field.value;
+        });
 
-        var accessURL;
-        if(secondLevelLocation){
-            accessURL="../vendor/contact-mailer.php";
-        }else{
-            accessURL="vendor/contact-mailer.php";
-        }
         //data to be sent to server
         $.ajax({
             type: 'POST',
-            // url: 'vendor/contact-mailer.php',
-            url: accessURL,
-            data: str,
+            url: 'https://imslash-contact.deanluk.workers.dev/',
+            contentType: 'application/json; charset=utf-8',
+            data: JSON.stringify(formData),
             dataType: 'json',
             success: function (response) {
                 if (response.type == 'error') {
@@ -72,8 +68,23 @@ $(".contact_btn").on('click', function () {
                     }
                 }
             },
-            error: function () {
-                alert("Failer");
+            error: function (xhr) {
+                var response = xhr.responseJSON;
+                var errorText = response && response.text
+                    ? response.text
+                    : "Your message could not be sent. Please try again later.";
+
+                if ($("#result").length) {
+                    output = '<div class="alert-danger" style="padding:10px 15px; margin-bottom:30px;">' + errorText + '</div>';
+                    $("#result").hide().html(output).slideDown();
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        html: '<div class="text-danger">' + errorText + '</div>'
+                    });
+                }
+                $(".contact_btn i").addClass('d-none');
             }
         });
 
