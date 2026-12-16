@@ -874,3 +874,43 @@ function Showcase() {
         TweenMax.to($(".showcase-counter, .swiper-pagination-bullet-active .counter, .arrows-wrap"), 0.3, {force3D:true, opacity:1, delay:0.15, ease:Power2.easeOut});
     }
 }//End Showcase
+
+// Randomize the Page Six background crop each time it enters the mobile viewport.
+(function () {
+    var section = document.getElementById('page6');
+    if (!section || !window.matchMedia || !('IntersectionObserver' in window)) return;
+
+    var mobile = window.matchMedia('(max-width: 767.98px)');
+    var positions = ['left center', 'center center', 'right center'];
+    var isInside = false;
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!mobile.matches) return;
+
+            if (entry.isIntersecting && !isInside) {
+                var choice = Math.floor(Math.random() * positions.length);
+                section.style.backgroundPosition = positions[choice];
+                isInside = true;
+            } else if (!entry.isIntersecting) {
+                isInside = false;
+            }
+        });
+    }, { threshold: 0 });
+
+    function syncViewportMode() {
+        observer.disconnect();
+        isInside = false;
+        if (mobile.matches) {
+            observer.observe(section);
+        } else {
+            section.style.removeProperty('background-position');
+        }
+    }
+
+    syncViewportMode();
+    if (mobile.addEventListener) {
+        mobile.addEventListener('change', syncViewportMode);
+    } else if (mobile.addListener) {
+        mobile.addListener(syncViewportMode);
+    }
+})();
